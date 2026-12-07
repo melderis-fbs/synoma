@@ -2,8 +2,7 @@
 
 ## Product intent & audience
 
-- Project "Synoma" runs on Bolt with a Supabase backend.
-- Synoma uses an Anthropic API key; currently it is read from a value stored in the app's Supabase database, with migration toward Bolt's Secrets panel (`ANTHROPIC_API_KEY`) as the preferred location.
+- Project "Synoma" runs on Bolt with a Supabase backend and calls the Anthropic API.
 - The user appears to be a non-technical owner/operator, guided step-by-step through the Bolt UI (not the codebase).
 
 ## Brand personality & voice
@@ -16,10 +15,14 @@
 
 ## Decisions, constraints & rationale
 
-- API keys should live in Bolt's database/Secrets panel (cylinder icon → Secrets tab, keys prefixed `SUPABASE_`), not in conversation or client code — pasting the key in chat is treated as a fallback with an explicit security caveat.
+- `ANTHROPIC_API_KEY` was successfully loaded into Bolt's Secrets panel with the correct name; Synoma reads it first (before any older key), with no app code changes needed.
+- API keys should live in Bolt's Secrets panel, never in conversation or client code.
+- Anthropic usage limits are per account/organization, not per key: replacing the key with one from the same account won't resolve rate-limit errors. Remedies: raise credit/limits in Anthropic console (Settings > Limits) or create a separate account/org for Synoma with its own credit.
+- Debugging approach for key issues: distinguish error types — 429/"rate limit" = shared quota; "invalid"/"authentication" = key misconfigured.
 - Bolt's top navigation/database icon can render clipped on mobile; guidance is to use desktop for panel-based settings.
 
 ## Open questions & assumptions
 
-- Whether the user owns the Synoma project (ownership/admin access is required to add Secrets).
-- Confirm the new `ANTHROPIC_API_KEY` gets stored properly and Synoma picks it up without code changes.
+- Awaiting the exact error message/screenshot Synoma shows on failure to confirm whether it's a shared-quota (429) vs. bad-key issue.
+- Whether the user can access/modify the Anthropic account's limits or create a separate organization for Synoma.
+- Older Anthropic key origin (previously stored in Supabase DB) is superseded but may still exist as fallback.
