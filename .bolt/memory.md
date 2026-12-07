@@ -23,16 +23,17 @@
 - Anthropic usage limits are per account/organization, not per key: replacing the key with one from the same account won't resolve rate-limit errors. Remedies: raise credit/limits in Anthropic console (Settings > Limits) or create a separate account/org for Synoma with its own credit.
 - Debugging approach for key issues: distinguish error types — 429/"rate limit" = shared quota; "invalid"/"authentication" = key misconfigured.
 - Bolt's top navigation/database icon can render clipped on mobile; guidance is to use desktop for panel-based settings.
-- Client-data export: an earlier folder `exportacion-clientes` (one file per data type + import-order instructions) was created hidden (to keep it off GitHub), but Bolt does not persist hidden folders across days — the folder disappeared. All data remains intact in Synoma's Supabase DB and can be re-exported at any time.
-- New export plan: rebuild the export as a single compressed file visible in the project file list (downloads fine via right-click > "Download"), delete it once the user confirms they have it.
-- Export excludes: access codes/open sessions (clients re-enter via email), Secrets keys, and 26 chat attachments (~10 MB) that couldn't be downloaded from Bolt.
+- Hidden folders don't persist in Bolt across days (earlier `exportacion-clientes` folder vanished); all data remains in Synoma's Supabase DB and can be re-exported.
+- Large project files may not appear in Bolt's file list; delivering exports via Supabase Storage signed URLs (24h expiry) worked, including the 26 chat attachments (~10 MB PDFs) that couldn't be downloaded directly from Bolt earlier.
+- Export delivered: single 25 MB zip `synoma-exportacion-completa.zip` in Supabase Storage bucket `exportaciones`, shared via private signed link (24h validity). Includes all client data + the 26 PDFs + a guide with import order; excludes Secrets keys (must be re-entered manually).
+- Export excludes: access codes/open sessions (clients re-enter via email) and Secrets keys.
 - Migration path agreed: user downloads the project from Bolt's menu, uploads to new project, and imports data per the instructions file.
-- GitHub caveat: if the project is connected to GitHub, a visible export file with client data (emails, conversations, call transcripts) will be pushed to the repo. User must disconnect GitHub first, or accept that the copy lands in their GitHub.
-- Security issue found: a client's full conversation (Cintia Galicia) is publicly readable on the published web via direct link; removal was offered, user hasn't answered.
+- GitHub caveat: if the project is connected to GitHub, a visible export file with client data (emails, conversations, call transcripts) will be pushed to the repo. User must disconnect GitHub first, or accept that the copy lands in their GitHub. Storage-based delivery avoids pushing the zip to GitHub.
+- Security issue found: a client's full conversation (Cintia Galicia) is publicly readable on the published web via direct link; removal offered twice, user hasn't answered.
 
 ## Open questions & assumptions
 
 - Awaiting the exact error message/screenshot Synoma shows on failure to confirm whether it's a shared-quota (429) vs. bad-key issue.
 - Whether the user can access/modify the Anthropic account's limits or create a separate organization for Synoma.
 - Older Anthropic key origin (previously stored in Supabase DB) is superseded but may still exist as fallback.
-- Pending user decisions: (1) whether to remove the publicly exposed Cintia Galicia conversation from the published site; (2) whether the project is connected to GitHub — user must confirm before the export file is created; (3) confirmation that the export file was downloaded, so it can be deleted; (4) confirmation when migration is complete.
+- Pending user decisions: (1) whether to remove the publicly exposed Cintia Galicia conversation (re-asked); (2) whether the project is connected to GitHub; (3) confirmation that the export zip was downloaded so the Storage copy can be deleted; (4) confirmation when migration is complete.
