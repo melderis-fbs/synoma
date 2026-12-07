@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.analyze-call]
 verify_jwt = false
+
+[functions.exportar-datos]
+verify_jwt = false
