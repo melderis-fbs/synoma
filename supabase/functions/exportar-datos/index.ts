@@ -82,17 +82,19 @@ Deno.serve(async (req: Request) => {
 
     if (req.method === "POST") {
       const base = Deno.env.get("SUPABASE_URL");
-      await fetch(`${base}/storage/v1/bucket`, {
+      if (params.get("parte") !== "enlace") await fetch(`${base}/storage/v1/bucket`, {
         method: "POST",
         headers: sbHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ id: EXPORT_BUCKET, name: EXPORT_BUCKET, public: false }),
       });
-      const subida = await fetch(`${base}/storage/v1/object/${EXPORT_BUCKET}/${EXPORT_ARCHIVO}`, {
-        method: "POST",
-        headers: sbHeaders({ "Content-Type": "application/zip", "x-upsert": "true" }),
-        body: req.body,
-      });
-      if (!subida.ok) throw new Error(`subida ${subida.status}`);
+      if (params.get("parte") !== "enlace") {
+        const subida = await fetch(`${base}/storage/v1/object/${EXPORT_BUCKET}/${EXPORT_ARCHIVO}`, {
+          method: "POST",
+          headers: sbHeaders({ "Content-Type": "application/zip", "x-upsert": "true" }),
+          body: req.body,
+        });
+        if (!subida.ok) throw new Error(`subida ${subida.status}`);
+      }
       const firma = await fetch(`${base}/storage/v1/object/sign/${EXPORT_BUCKET}/${EXPORT_ARCHIVO}`, {
         method: "POST",
         headers: sbHeaders({ "Content-Type": "application/json" }),

@@ -5,13 +5,13 @@
       "hasChanged": false,
       "hash": "4623988585b45169f5352b76e2f6773077de4488d4f52931b3ea60f7fcfc1ae4"
     },
+    "exportar-datos": {
+      "hasChanged": false,
+      "hash": "0867e4c937e1f81fbd48c47242a3b1799af4a15229de3e8e9a9c4032e660e0a3"
+    },
     "synoma-chat": {
       "hasChanged": false,
       "hash": "48ea325e543409bbb4b069cc70641f5524a88018497b5ed27865f3f3fc77a320"
-    },
-    "exportar-datos": {
-      "hasChanged": false,
-      "hash": "dd5c6e7e78f2f3a3798114ece5746555bfccd26d813b4ed8607d7db2527e7b73"
     }
   }
 }
